@@ -1,0 +1,5 @@
+django
+djangorestframework
+paramiko
+psycopg2-binary
+django-filter

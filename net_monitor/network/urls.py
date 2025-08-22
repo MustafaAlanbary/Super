@@ -11,5 +11,6 @@ router.register(r'devices', views.DeviceViewSet)
 
 # The API URLs are now determined automatically by the router.
 urlpatterns = [
+    path('discover/', views.discovery_view, name='discover-devices'),
     path('', include(router.urls)),
 ]

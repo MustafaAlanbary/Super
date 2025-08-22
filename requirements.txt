@@ -3,3 +3,7 @@ djangorestframework
 paramiko
 psycopg2-binary
 django-filter
+python-telegram-bot
+routeros-api
+netmiko
+python-nmap

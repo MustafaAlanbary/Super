@@ -1,50 +1,28 @@
-import React, { useState } from 'react';
-import AgentList from './components/AgentList';
-import TowerList from './components/TowerList';
-import SectorList from './components/SectorList';
-import DeviceList from './components/DeviceList';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import Dashboard from './components/Dashboard';
+import DiscoveryPage from './components/DiscoveryPage';
 import './index.css';
 
 function App() {
-  const [selectedAgentId, setSelectedAgentId] = useState(null);
-  const [selectedTowerId, setSelectedTowerId] = useState(null);
-  const [selectedSectorId, setSelectedSectorId] = useState(null);
-
-  const handleAgentSelect = (agentId) => {
-    setSelectedAgentId(agentId);
-    setSelectedTowerId(null);
-    setSelectedSectorId(null);
-  };
-
-  const handleTowerSelect = (towerId) => {
-    setSelectedTowerId(towerId);
-    setSelectedSectorId(null);
-  }
-
-  const handleSectorSelect = (sectorId) => {
-    setSelectedSectorId(sectorId);
-  }
-
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>Network Monitoring Dashboard</h1>
-      </header>
-      <main style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'flex-start' }}>
-        <div style={{ flex: 1 }}>
-            <AgentList onAgentSelect={handleAgentSelect} />
-        </div>
-        <div style={{ flex: 1 }}>
-            <TowerList agentId={selectedAgentId} onTowerSelect={handleTowerSelect} />
-        </div>
-        <div style={{ flex: 1 }}>
-            <SectorList towerId={selectedTowerId} onSectorSelect={handleSectorSelect} />
-        </div>
-        <div style={{ flex: 1 }}>
-            <DeviceList sectorId={selectedSectorId} />
-        </div>
-      </main>
-    </div>
+    <Router>
+      <div className="App">
+        <header className="App-header" style={{ marginBottom: '2rem' }}>
+          <h1>Network Monitoring Dashboard</h1>
+          <nav>
+            <Link to="/" style={{ marginRight: '1rem' }}>Dashboard</Link>
+            <Link to="/discover">Discovery</Link>
+          </nav>
+        </header>
+        <main>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/discover" element={<DiscoveryPage />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
 }
 

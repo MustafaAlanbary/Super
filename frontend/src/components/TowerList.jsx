@@ -1,37 +1,65 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import TowerForm from './TowerForm';
 
 function TowerList({ agentId, onTowerSelect }) {
     const [towers, setTowers] = useState([]);
+    const [editingTower, setEditingTower] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
-    useEffect(() => {
-        if (!agentId) {
+    const fetchTowers = (currentAgentId) => {
+        if (!currentAgentId) {
             setTowers([]);
             return;
         }
-
         setLoading(true);
         setError('');
-        axios.get(`/api/towers/?agent=${agentId}`)
+        axios.get(`/api/towers/?agent=${currentAgentId}`)
             .then(response => {
                 setTowers(response.data);
                 setLoading(false);
             })
-            .catch(error => {
-                console.error(`Error fetching towers for agent ${agentId}:`, error);
+            .catch(err => {
+                console.error(`Error fetching towers for agent ${currentAgentId}:`, err);
                 setError('Failed to load towers.');
                 setLoading(false);
             });
-    }, [agentId]); // Re-run the effect when agentId changes
+    };
+
+    useEffect(() => {
+        fetchTowers(agentId);
+        setEditingTower(null); // Reset edit state when agent changes
+    }, [agentId]);
+
+    const handleFormSubmit = (submittedTower) => {
+        if (editingTower) {
+            setTowers(towers.map(t => (t.id === submittedTower.id ? submittedTower : t)));
+        } else {
+            setTowers([...towers, submittedTower]);
+        }
+        setEditingTower(null);
+    };
+
+    const handleDelete = (towerId) => {
+        if (window.confirm('Are you sure you want to delete this tower?')) {
+            axios.delete(`/api/towers/${towerId}/`)
+                .then(() => {
+                    setTowers(towers.filter(tower => tower.id !== towerId));
+                })
+                .catch(err => {
+                    console.error('Error deleting tower:', err);
+                    alert('Failed to delete tower.');
+                });
+        }
+    };
 
     if (!agentId) {
-        return null; // Don't render anything if no agent is selected
+        return null;
     }
 
     if (loading) {
-        return <div>Loading towers...</div>;
+        return <h1>Loading towers...</h1>;
     }
 
     if (error) {
@@ -41,11 +69,26 @@ function TowerList({ agentId, onTowerSelect }) {
     return (
         <div className="tower-list">
             <h3>Towers</h3>
+            <TowerForm
+                key={editingTower ? editingTower.id : 'add'}
+                agentId={agentId}
+                towerToEdit={editingTower}
+                onFormSubmit={handleFormSubmit}
+                onCancel={() => setEditingTower(null)}
+            />
             {towers.length > 0 ? (
                 <ul>
                     {towers.map(tower => (
-                        <li key={tower.id} onClick={() => onTowerSelect(tower.id)} style={{ cursor: 'pointer' }}>
-                            {tower.name}
+                        <li key={tower.id}>
+                            <span onClick={() => onTowerSelect(tower.id)} style={{ cursor: 'pointer' }}>
+                                {tower.name}
+                            </span>
+                            <button onClick={() => setEditingTower(tower)} style={{ marginLeft: '1rem' }}>
+                                Edit
+                            </button>
+                            <button onClick={() => handleDelete(tower.id)} style={{ marginLeft: '0.5rem' }}>
+                                Delete
+                            </button>
                         </li>
                     ))}
                 </ul>

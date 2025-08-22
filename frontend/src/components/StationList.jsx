@@ -39,6 +39,8 @@ function StationList({ deviceId }) {
                             <th style={{border: '1px solid #ddd', padding: '8px'}}>Name</th>
                             <th style={{border: '1px solid #ddd', padding: '8px'}}>Signal</th>
                             <th style={{border: '1px solid #ddd', padding: '8px'}}>CCQ</th>
+                            <th style={{border: '1px solid #ddd', padding: '8px'}}>TX Bytes</th>
+                            <th style={{border: '1px solid #ddd', padding: '8px'}}>RX Bytes</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -48,6 +50,8 @@ function StationList({ deviceId }) {
                                 <td style={{border: '1px solid #ddd', padding: '8px'}}>{station.device_name}</td>
                                 <td style={{border: '1px solid #ddd', padding: '8px'}}>{station.signal}</td>
                                 <td style={{border: '1px solid #ddd', padding: '8px'}}>{station.ccq}</td>
+                                <td style={{border: '1px solid #ddd', padding: '8px'}}>{station.tx_bytes}</td>
+                                <td style={{border: '1px solid #ddd', padding: '8px'}}>{station.rx_bytes}</td>
                             </tr>
                         ))}
                     </tbody>
